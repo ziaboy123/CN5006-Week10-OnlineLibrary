@@ -138,7 +138,7 @@ onChange={handleChange}
         </label>
         <center>
         <div className="form-group">
-                        <input type="submit" value="UpDate" className="btn btn-primary" />
+                        <input type="submit" value="Update" className="btn btn-primary" />
                     </div>
         </center>            
       </form>
