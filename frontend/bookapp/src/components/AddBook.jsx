@@ -35,7 +35,13 @@ export default function Book_Form() {
    }
    console.log(" calling Addbook",bookdata, "Addes",url+"addbooks")
    axios.post(url+"addbooks", bookdata)
-   .then(res => console.log(res.data));
+   .then(res => {
+     console.log(res.data)
+     // Pops up a message so I know the book actually got added (the page doesn't change on its own)
+     alert(state.booktitle + " was added to the library")
+   })
+   // Tells me if it didn't save e.g. the server isn't running or the title is empty
+   .catch(err => alert("Adding the book failed"));
    }
   return (
     <div style={{marginTop: 10}}>
@@ -93,6 +99,8 @@ export default function Book_Form() {
             type="range"name="PubYear"
             min="1980"max="2025" value={state.PubYear}
             onChange={handleChange} />
+          {/* Shows the year the slider is on */}
+          {" "}{state.PubYear}
         </label>
         </div>
         

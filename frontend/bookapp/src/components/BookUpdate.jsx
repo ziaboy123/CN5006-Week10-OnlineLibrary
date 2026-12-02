@@ -51,7 +51,13 @@ useEffect(() => {
     }
     
     axios.post(url+"updatebook/"+params.id, bookdata)
-    .then(res => console.log(res.data));
+    .then(res => {
+      console.log(res.data)
+      // Pops up a message so I know the changes actually got saved
+      alert(state.booktitle + " was updated")
+    })
+    // Tells me if it didn't save e.g. the server isn't running
+    .catch(err => alert("Updating the book failed"));
       }
   return (
     <div style={{marginTop: 10}}>
@@ -127,7 +133,8 @@ onChange={handleChange}
             value={state.PubYear}
             onChange={handleChange}
           />
-
+          {/* Shows the year the slider is on */}
+          {" "}{state.PubYear}
         </label>
         <center>
         <div className="form-group">
